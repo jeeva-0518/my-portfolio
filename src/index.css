@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: 0 0% 2%; /* black background #050505 */
+  --surface: 0 0% 6%;
+  --text: 0 0% 96%;
+  --muted: 0 0% 53%;
+  --stroke: 0 0% 12%;
+  --accent: 0 0% 96%;
+}
+
+@theme {
+  --font-body: "Inter", sans-serif;
+  --font-display: "Instrument Serif", serif;
+  
+  --color-bg: hsl(var(--bg));
+  --color-surface: hsl(var(--surface));
+  --color-text-primary: hsl(var(--text));
+  --color-muted: hsl(var(--muted));
+  --color-stroke: hsl(var(--stroke));
+  --color-accent: hsl(var(--accent));
+
+  --color-cyber-blue: #00f0ff;
+  --color-cyber-purple: #bd00ff;
+  --color-cyber-cyan: #00ffcc;
+  --color-cyber-dark: #050505;
+}
+
+@utility accent-gradient {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+}
+
+@utility cyber-gradient {
+  background: linear-gradient(135deg, #00f0ff 0%, #bd00ff 50%, #00ffcc 100%);
+}
+
+@utility cyber-text-gradient {
+  background: linear-gradient(135deg, #00f0ff 0%, #bd00ff 50%, #00ffcc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility accent-text-gradient {
+  background: linear-gradient(90deg, #89AACC 0%, #4E85BF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility glassmorphism {
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glassmorphism-cyber {
+  background: rgba(5, 5, 5, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+@utility glow-blue {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+}
+
+@utility glow-purple {
+  box-shadow: 0 0 15px rgba(189, 0, 255, 0.25);
+}
+
+@utility glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.25);
+}
+
+@utility animate-scroll-down {
+  animation: scroll-down 1.5s ease-in-out infinite;
+}
+
+@utility animate-role-fade-in {
+  animation: role-fade-in 0.4s ease-out forwards;
+}
+
+@utility animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+@utility blur-in {
+  animation: blur-in-anim 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@utility name-reveal {
+  animation: name-reveal-anim 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes role-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes blur-in-anim {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+@keyframes name-reveal-anim {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+body {
+  background-color: #050505;
+  color: hsl(var(--text));
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom canvas cursor glow */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: radial-gradient(600px circle at var(--x, 0px) var(--y, 0px), rgba(0, 240, 255, 0.05), rgba(189, 0, 255, 0.02) 40%, transparent 80%);
+}
